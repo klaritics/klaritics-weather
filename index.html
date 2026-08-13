@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Weather</title>
+    <link rel="stylesheet" href="./public/styles.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD"
+      crossorigin="anonymous"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      type="text/javascript"
+      defer
+      src="https://cdn.jsdelivr.net/gh/maheshpikki-star/klaritics@main/klaritics.global.js"
+    ></script>
+
+    <script>
+      const _d = new Date();
+      (function (a, n, t, h, r) {
+        Klaritics = a.Klaritics || { _q: [], _st: _d };
+        [
+          "init",
+          "setUserId",
+          "setUserProperties",
+          "setSessionProperties",
+          "logPageView",
+          "logEvent",
+          "logClientEvent",
+          "setAppVersion",
+          "getClientId",
+          "getSessionId",
+          "startNewSession",
+          "endSession",
+          "flattenJSON",
+          "setRedirectionHandler",
+        ].forEach(function (m) {
+          Klaritics[m] = function () {
+            this._q.push({ m: m, args: arguments });
+          };
+        });
+      })(window, document, "script");
+      Klaritics.init(
+        "cabf35c5-b3d3-4090-a277-ff720ae3f466",
+        {
+          // Initialization option
+          idle_time_out: 1800,
+          version: 144,
+          events_upload_time: -1,
+          name: "weather-Klaritics"
+        },
+        function success(data) {
+          console.log("SDK Initialized");
+        },
+        function error() {
+          console.log("SDK is not initialized...........");
+        },
+      );
+
+      // Math.floor(Math.random() * 2) == 0
+      //   ? Klaritics.setUserProperties({
+      //       team: "web sdk",
+      //       members: 5,
+      //       task: "web",
+      //     })
+      //   : Klaritics.setUserProperties({
+      //       team: "android sdk",
+      //       members: 5,
+      //       task: "android",
+      //     });
+
+      Klaritics.setSessionProperties({
+        language: window.navigator.language,
+        location: window.navigator.geolocation,
+        protocol: window.location.protocol,
+        host: window.location.host,
+        agent: window.navigator.userAgent,
+        cookiesEnabled: window.navigator.cookieEnabled,
+      });
+    </script>
+    <script>
+      addEventListener("load", (event) => {
+        logHomePageEvent();
+      });
+
+      function myFunction() {
+        const cityValue = document.getElementById("city").value;
+        Klaritics.logEvent("SearchClicked", {
+          searched_city: cityValue || "unknown",
+        });
+      }
+
+      function homeclickedd() {
+        Klaritics.logEvent("Home clicked", { name: "home clicked" });
+        Klaritics.logClientEvent("Home clicked", { name: "home clicked" });
+      }
+
+      function usageInfo() {
+        Klaritics.logEvent("Usage Info clicked", { name: "ui clicked" });
+      }
+
+      function aboutClicked() {
+        Klaritics.logEvent("AboutUsClicked", { source: "navbar" });
+      }
+
+      function useCasesClicked() {
+        Klaritics.logEvent("UseCasesClicked", { source: "footer" });
+      }
+
+      function logHomePageEvent() {
+        Klaritics.logEvent("HomePageLaunched", { source: "direct" });
+      }
+
+      function searchHover() {
+        Klaritics.logEvent("SearchBarClicked", {});
+      }
+
+      // NEW EVENTS
+      function toggleUnitEvent(unit) {
+        Klaritics.logEvent("TemperatureUnitChanged", { selected_unit: unit });
+      }
+
+      function saveCityEvent() {
+        const cityValue =
+          document.getElementById("cityName").innerText ||
+          document.getElementById("city").value;
+        Klaritics.logEvent("SaveCityToFavorites", { city: cityValue || "None" });
+        alert(
+          cityValue
+            ? `${cityValue} added to favorites!`
+            : "Please search for a city first.",
+        );
+      }
+
+      // function closeModalEvent() {
+      //   Klaritics.logEvent("ErrorModalClosed", { interaction: "close_button" });
+      //   document.getElementById("myModal").style.display = "none";
+      // }
+    </script>
+  </head>
+
+  <body onload="logHomePageEvent()">
+    <video autoplay muted loop id="myVideo">
+      <source
+        src="./assets/img/pexels-james-cheney-6933752.mp4"
+        type="video/mp4"
+      />
+    </video>
+
+    <nav class="navbar autohide navbar-expand-lg bg-light shadow" id="navbar">
+      <div class="container-fluid" data-aos="zoom-in-right">
+        <a class="navbar-heading" href="./index.html">My Weather</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          id="menu_button"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                aria-current="page"
+                href="#home"
+                onclick="homeclickedd()"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                aria-current="page"
+                href="./usage-info.html"
+                onclick="usageInfo()"
+                >How to Use?</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                aria-current="page"
+                href="./about.html"
+                onclick="aboutClicked()"
+                >About</a
+              >
+            </li>
+            <li class="nav-item ms-2">
+              <div
+                class="btn-group btn-group-sm"
+                role="group"
+                aria-label="Temperature Unit"
+              >
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="tempUnit"
+                  id="unitC"
+                  checked
+                  onclick="toggleUnitEvent('Celsius')"
+                />
+                <label class="btn btn-outline-secondary" for="unitC">°C</label>
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="tempUnit"
+                  id="unitF"
+                  onclick="toggleUnitEvent('Fahrenheit')"
+                />
+                <label class="btn btn-outline-secondary" for="unitF">°F</label>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home">
+      <div class="container">
+        <div
+          class="col-sm text-center"
+          data-aos="fade-up"
+          data-aos-duration="3000"
+        >
+          <form
+            class="d-inline-flex"
+            role="search"
+            onsubmit="event.preventDefault()"
+          >
+            <input
+              id="city"
+              class="form-control me-2"
+              type="search"
+              placeholder="Search Your City"
+              aria-label="Search"
+              onclick="searchHover()"
+            />
+            <button
+              class="btn btn-outline-success bg-success text-white"
+              type="submit"
+              id="submit"
+              onclick="myFunction()"
+            >
+              Search
+            </button>
+          </form>
+        </div>
+
+        <div data-aos="fade-up" data-aos-duration="3000" class="text-center">
+          <h1 class="my-4 d-inline-block text-light">
+            Weather for <span id="cityName"></span>
+          </h1>
+          <button
+            class="btn btn-sm btn-warning ms-3 align-middle"
+            id="btnSaveCity"
+            onclick="saveCityEvent()"
+          >
+            ⭐ Save City
+          </button>
+        </div>
+
+        <main>
+          <div
+            class="row row-cols-1 row-cols-md-3 mb-3 text-center"
+            data-aos="fade-up"
+            data-aos-duration="3000"
+          >
+            <div class="col">
+              <div class="card mb-4 rounded-3 shadow-sm border-dark">
+                <div class="card-header py-3 text-bg">
+                  <h4 class="my-0 fw-normal">Temperature</h4>
+                </div>
+                <div class="card-body temp-bg">
+                  <ul class="list-unstyled mt-3 mb-4">
+                    <li>
+                      Temperature <span id="temp"></span>
+                      <span class="unit-label">°C</span>
+                    </li>
+                    <li>
+                      Min Temperature <span id="min_temp"></span>
+                      <span class="unit-label">°C</span>
+                    </li>
+                    <li>
+                      Max Temperature <span id="max_temp"></span>
+                      <span class="unit-label">°C</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card mb-4 rounded-3 shadow-sm border-dark">
+                <div class="card-header py-3 text-bg-gray">
+                  <h4 class="my-0 fw-normal">Humidity</h4>
+                </div>
+                <div class="card-body humidity-bg">
+                  <ul class="list-unstyled mt-3 mb-4">
+                    <li>Humidity <span id="humidity"></span> %</li>
+                    <li>
+                      Feels like <span id="feels_like"></span>
+                      <span class="unit-label">°C</span>
+                    </li>
+                    <li>Wind Degree <span id="wind_degrees"></span>°</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card mb-4 rounded-3 shadow-sm border-dark">
+                <div class="card-header py-3 text-bg-gray">
+                  <h4 class="my-0 fw-normal">Wind</h4>
+                </div>
+                <div class="card-body wind-bg">
+                  <ul class="list-unstyled mt-3 mb-4">
+                    <li>Wind Speed <span id="wind_speed"></span> m/sec</li>
+                    <li>Sunrise <span id="sunrise"></span></li>
+                    <li>Sunset <span id="sunset"></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- <div id="myModal" class="modal" style="background-color: #808080">
+      <div class="modal-content">
+        <span class="close" onclick="closeModalEvent()">&times;</span>
+        <p>
+          Sorry, we were unable to fetch the data for the city you entered.<br />
+          <b>Please enter the correct city name.</b>
+        </p>
+      </div>
+    </div> -->
+
+    <footer id="footer">
+      <div class="footer">
+        <p class="text-center" id="credit">Built by WEB SDK Team</p>
+        <center>
+          <a
+            style="color: aliceblue"
+            href="./usecases.html"
+            onclick="useCasesClicked()"
+            >UseCases</a
+          >
+        </center>
+        <p class="text-center text-light text-bg-dark copy-right">
+          &copy; 2023
+        </p>
+      </div>
+    </footer>
+
+    <script src="./assets/app.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Cases</title>
+
+
+    <script type="text/javascript" defer src="https://cdn.jsdelivr.net/gh/maheshpikki-star/klaritics@main/klaritics.global.js"></script>
+    
+    <script>
+
+        const _d = new Date();
+        (function (a, p, x, o, r) {
+            Klaritics = a.Klaritics || { _q: [], _st: _d };
+            [
+                "init",
+                "setUserId",
+                "setUserProperties",
+                "setSessionProperties",
+                "logPageView",
+                "logEvent",
+                "logClientEvent",
+                "setAppVersion",
+                "getClientId",
+                "getSessionId",
+                "startNewSession",
+                "endSession",
+                "flattenJSON",
+                "setRedirectionHandler",
+            ].forEach(function (m) {
+                Klaritics[m] = function () {
+                    this._q.push({ m: m, args: arguments });
+                };
+            });
+        })(window, document, "script");
+        Klaritics.init(
+            "cabf35c5-b3d3-4090-a277-ff720ae3f466",
+            {
+                // Initialization option
+                idle_time_out: 1800,
+                version: 144,
+
+            },
+            function success(data) {
+                console.log("SDK Initialized");
+            },
+            function error() {
+                console.log("SDK is not initialized...........");
+            }
+        );
+
+
+    </script>
+
+    <script>
+        addEventListener('load', (event) => {
+            usecaseLaunched();
+        });
+        function usecaseLaunched() {
+            Klaritics.logEvent("UseCasePageLaunched", {});
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Usecases of the site</h1>
+    <ul>
+        <li>API Calls are there</li>
+        <li>Search Functionality is used to find weather for particular city</li>
+        <li>Website built with Vanilla JS,HTML,CSS</li>
+        <li>Client side routing with refresh</li>
+        <li>Link opening in the new tab on clicking the usecases</li>
+    </ul>
+</body>
+
+</html>
